@@ -1,5 +1,7 @@
 # Aurelle Atelier
 
+![CI](https://github.com/Taje-P-A-Thomas/aurelle-atelier-wordpress/actions/workflows/ci.yml/badge.svg)
+
 WordPress plugin code for the Aurelle Atelier site.
 
 ## Contents
