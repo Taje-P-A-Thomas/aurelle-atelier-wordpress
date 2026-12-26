@@ -6,8 +6,8 @@
  * Author: Taje Thomas
  */
 if (!defined('ABSPATH')) { exit; }
-define('TAJE_SITE_DESC', 'Aurelle Scents: fine fragrances for every mood, with a scent finder to match you with your signature perfume. A concept shop by Taje Thomas.');
-define('TAJE_SITE_IMG', '');
+defined('TAJE_SITE_DESC') || define('TAJE_SITE_DESC', 'Aurelle Scents: fine fragrances for every mood, with a scent finder to match you with your signature perfume. A concept shop by Taje Thomas.');
+defined('TAJE_SITE_IMG') || define('TAJE_SITE_IMG', '');
 
 /* ---- Shared portfolio polish: search description + concept label ---- */
 if (!function_exists('taje_polish_meta')) {
