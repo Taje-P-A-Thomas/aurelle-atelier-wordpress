@@ -9,3 +9,7 @@ WordPress plugin code for the Aurelle Atelier site.
 ## Install
 
 Copy the `aurelle-atelier` folder into `wp-content/plugins/`, then activate **Aurelle Atelier** under Plugins in WordPress.
+
+## Portfolio polish (mu-plugin)
+
+`mu-plugins/taje-aurelle-polish.php` adds a search description and social preview tags, and a short "Concept site" note in the footer saying the site is a portfolio piece with sample names and prices. Copy it into `wp-content/mu-plugins/`.
