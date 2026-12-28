@@ -65,9 +65,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php else : ?>
 					<h3 class="widget-title"><?php esc_html_e( 'Accepted payments', 'aurelle-atelier' ); ?></h3>
 					<ul class="aur-pay">
-						<li>Visa</li>
-						<li>Mastercard</li>
-						<li>PayPal</li>
+						<li><?php esc_html_e( 'PayPal (test sandbox)', 'aurelle-atelier' ); ?></li>
+						<li><?php esc_html_e( 'Debit or credit card through PayPal (test)', 'aurelle-atelier' ); ?></li>
 					</ul>
 				<?php endif; ?>
 			</div>

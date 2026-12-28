@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Aurelle Scents enhancements
- * Description: A search description and a concept-site label. Believable J$ prices, a proper product address for Lovely Chérie, star ratings that read correctly, and J$ without cents. Built by Taje Thomas.
- * Version: 2.0.0
+ * Description: A search description and a concept-site label. Believable J$ prices, a proper product address for Lovely Chérie, star ratings that read correctly, J$ without cents, and the PayPal test checkout as the one PayPal option, picked first. Built by Taje Thomas.
+ * Version: 2.1.0
  * Author: Taje Thomas
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -215,5 +215,35 @@ taje_site_once(
 			wc_delete_product_transients();
 		}
 		return implode( ' | ', $log );
+	}
+);
+
+/*
+ * Checkout: the PayPal test checkout is the shop's one PayPal option and comes first, so it is
+ * picked by default. WooCommerce's older PayPal options are hidden, and bank transfer moves below it.
+ */
+add_filter(
+	'woocommerce_available_payment_gateways',
+	function ( $gateways ) {
+		$ours = 'paypal_sandbox_checkout';
+		if ( ! is_array( $gateways ) || empty( $gateways[ $ours ] ) ) {
+			return $gateways;
+		}
+		foreach ( array_keys( $gateways ) as $id ) {
+			if ( $id !== $ours && ( false !== strpos( $id, 'paypal' ) || false !== strpos( $id, 'ppcp' ) || false !== strpos( $id, 'ppec' ) ) ) {
+				unset( $gateways[ $id ] );
+			}
+		}
+		return array( $ours => $gateways[ $ours ] ) + $gateways;
+	},
+	50
+);
+add_filter(
+	'option_woocommerce_gateway_order',
+	function ( $order ) {
+		$order = is_array( $order ) ? $order : array();
+		$min   = $order ? min( array_map( 'intval', $order ) ) : 0;
+		$order['paypal_sandbox_checkout'] = $min - 1;
+		return $order;
 	}
 );
