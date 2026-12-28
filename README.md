@@ -16,6 +16,7 @@ Built by Taje Thomas.
 - Review rating, scent and town can only be changed by people who may edit that review
 - Realistic Jamaican prices, shown as J$ with no cents, and clean star ratings
 - Search description, social preview tags and a "Concept site" note on every page
+- PayPal sandbox test checkout (no real money): a "PayPal (test sandbox)" payment method in the shop
 
 ## Stack
 
@@ -25,6 +26,7 @@ WordPress · WooCommerce (installed on the host) · PHP 7.4+ · JavaScript (vani
 
 - **Custom (in this repo):** `aurelle-atelier/aurelle-atelier.php`, the Aurelle Atelier plugin (shortcodes `[as_scent_finder]` and `[as_reviews]`, the `as_review` post type and its fields, the product notes panel), and `mu-plugins/aurelle-enhancements.php` (one-time price fixes, the "Lovely Cherie" product link, star ratings, search description, concept note, J$ prices).
 - **Custom theme (in this repo):** `themes/aurelle-atelier/`, the Aurelle Atelier theme the site runs (see [Theme](#theme) below).
+- **PayPal test checkout (in this repo):** `paypal-sandbox-checkout/`, a plugin that adds PayPal sandbox test payments (no real money); see [PayPal test checkout (sandbox)](#paypal-test-checkout-sandbox).
 - **Stock (not in this repo):** WordPress itself, WooCommerce and the other plugins installed on the host.
 
 ## Folder layout
@@ -36,6 +38,7 @@ mu-plugins/
   aurelle-enhancements.php    site enhancements (loads on its own)
 themes/
   aurelle-atelier/            Aurelle Atelier theme 1.0.2 (its own README, tests and zip script)
+paypal-sandbox-checkout/      PayPal test checkout plugin (sandbox only, no real money)
 tests/                        PHP tests for the site code (php tests/run.php)
 phpcs.xml.dist                PHPCS rules (site code and theme)
 composer.json, composer.lock  PHPCS and the WordPress standard
@@ -57,6 +60,25 @@ The site runs its own classic theme, **Aurelle Atelier** (slug `aurelle-atelier`
 3. Copy `mu-plugins/aurelle-enhancements.php` into `wp-content/mu-plugins/`; its one-time changes run on the next page load.
 4. Add `[as_scent_finder]` and `[as_reviews]` to the pages that should show them.
 5. Build and upload the theme as described under [Theme](#theme).
+6. Optional: install `paypal-sandbox-checkout/` for PayPal test payments, as described under [PayPal test checkout (sandbox)](#paypal-test-checkout-sandbox).
+
+## PayPal test checkout (sandbox)
+
+`paypal-sandbox-checkout/` is a small plugin that adds **PayPal sandbox test payments**: no real money moves, it only ever talks to PayPal's sandbox, and every payment box says "Test only: PayPal sandbox, no real money. Pay with a PayPal sandbox buyer account." The same plugin is used on all of Taje's WordPress concept sites; each part switches itself on only where that site's own code is present.
+
+**What visitors see on this site**
+
+- **Shop (WooCommerce):** "PayPal (test sandbox)" is offered at checkout. The order is placed as pending, and the next page shows the PayPal test buttons for the order total.
+
+Amounts are always worked out on the server from the site's own records (never taken from the browser). Prices in J$ are charged in US$ at a fixed demo rate, US$1 = J$155, and both amounts are shown. PayPal must report the payment as completed, in US$, for exactly that amount and reference before anything is marked paid, and each PayPal payment can be used only once. If the host can't reach PayPal, the visitor is told so and nothing is marked paid.
+
+**Taje's steps**
+
+1. **Install the plugin.** Zip the `paypal-sandbox-checkout/` folder (or use the ready-made `paypal-sandbox-checkout.zip`), then in WordPress go to **Plugins > Add New Plugin > Upload Plugin**, choose the zip, click **Install Now** and **Activate**. Until the keys are saved it does nothing visible: the site works exactly as before.
+2. **Get sandbox keys.** On developer.paypal.com open **Apps & Credentials**, switch to **Sandbox**, and open (or create) an app. Copy its **Client ID** and **Secret**.
+3. **Save them.** In WordPress go to **Settings > PayPal test checkout**, paste both and click **Save keys**. The secret is never shown again (the box just says it is saved). Click **Check connection**: "Connected" means this host can reach PayPal; "PayPal couldn't be reached from this host" means the host blocks calls out to PayPal, and the buttons would not work there.
+4. **Turn on the payment method.** Go to **WooCommerce > Settings > Payments** and switch on **PayPal (test sandbox)**.
+5. **Test it** with a sandbox buyer (personal) account from **Testing Tools > Sandbox Accounts** on developer.paypal.com. Paid test payments are listed at the bottom of **Settings > PayPal test checkout**.
 
 ## Checks
 
@@ -68,7 +90,7 @@ composer test            # the site code's tests (tests/) and the theme's (theme
 cd themes/aurelle-atelier && npm ci && npm run lint && npm run format:check   # ESLint and Prettier on the theme's JavaScript and CSS
 ```
 
-GitHub Actions runs a PHP syntax check (PHP 7.4 and 8.3), a JSON check, PHPCS, the site code's and the theme's tests, ESLint and Prettier on the theme, and a build of the theme's upload zip on every push to main and every pull request (the CI badge above). The tests check that every PHP file stops at once when it is opened directly (the theme's files included), and that only people who may edit a review can change its rating, scent or town. The theme's tests also check that the version in style.css matches functions.php and every file loaded or linked by path exists, and that every menu location and widget area the templates use is registered.
+GitHub Actions runs a PHP syntax check (PHP 7.4 and 8.3), a JSON check, PHPCS, the site code's and the theme's tests, ESLint and Prettier on the theme, and a build of the theme's upload zip on every push to main and every pull request (the CI badge above). The tests check that every PHP file stops at once when it is opened directly (the theme's files included), and that only people who may edit a review can change its rating, scent or town. The theme's tests also check that the version in style.css matches functions.php and every file loaded or linked by path exists, and that every menu location and widget area the templates use is registered. A further test checks the PayPal test checkout's money format, its J$ to US$ demo conversion and its check of PayPal's answer (completed, US$, exact amount, same reference).
 
 ## Licence
 
