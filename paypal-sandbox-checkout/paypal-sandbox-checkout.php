@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: PayPal test checkout (sandbox)
- * Description: Adds PayPal SANDBOX test payments to this concept site: a WooCommerce payment method, and "Pay with PayPal (test)" on the site's own booking and order pages. No real money moves. Nothing shows until a sandbox Client ID and secret are saved under Settings > PayPal test checkout.
- * Version: 1.0.0
+ * Description: Adds PayPal SANDBOX test payments to this concept site: a WooCommerce payment method, and "Pay with PayPal (test)" on the site's own booking and order pages, donation pages, paid events and car rentals. No real money moves. Nothing shows until a sandbox Client ID and secret are saved under Settings > PayPal test checkout.
+ * Version: 1.1.0
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: Taje Thomas
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PAYPAL_SANDBOX_CHECKOUT_VERSION', '1.0.0' );
+define( 'PAYPAL_SANDBOX_CHECKOUT_VERSION', '1.1.0' );
 define( 'PAYPAL_SANDBOX_CHECKOUT_FILE', __FILE__ );
 define( 'PAYPAL_SANDBOX_CHECKOUT_URL', plugin_dir_url( __FILE__ ) );
 
@@ -36,6 +36,9 @@ require_once __DIR__ . '/includes/adapters/driftwood-cove.php';
 require_once __DIR__ . '/includes/adapters/willowmere-gardens.php';
 require_once __DIR__ . '/includes/adapters/ironridge-haulage.php';
 require_once __DIR__ . '/includes/adapters/solenne-kitchen.php';
+require_once __DIR__ . '/includes/adapters/donations.php';
+require_once __DIR__ . '/includes/adapters/events.php';
+require_once __DIR__ . '/includes/adapters/vikrentcar.php';
 
 add_filter(
 	'plugin_action_links_' . plugin_basename( __FILE__ ),

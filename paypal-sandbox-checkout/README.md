@@ -15,6 +15,9 @@ Built by Taje Thomas. GPL-2.0-or-later. PHP 7.4 to 8.4, WordPress 6.4 and later 
   - Willowmere Gardens: a 25% hire deposit after a booking enquiry.
   - Ironridge: a 25% booking deposit after a haulage booking.
   - Solenne's Kitchen: "Or pay now with PayPal (test)" on the "Order placed!" card.
+  - Donations: "Give with PayPal (test)" with set amounts (J$1,000 to J$10,000) on any page whose address starts with "donate", or anywhere with `[paypal_sandbox_donate]`.
+  - Events (The Events Calendar): "Book a place with PayPal (test)" under the price of each upcoming paid event; free events that welcome donations show the donation box.
+  - Car rentals (VikRentCar, Ironridge): "Pay for this rental with PayPal (test)" on the rental order page for the order total; a paid rental gets the amount paid and an admin note in VikRentCar.
 - **Amounts are always worked out on the server** from the site's own records (order, booking or request); the browser only says what is being paid for. J$ prices are charged in US$ at a fixed demo rate, US$1 = J$155 (filter `paypal_sandbox_checkout_jmd_per_usd`), and both amounts are shown.
 - **Checks at capture:** PayPal must say COMPLETED, in US$, for exactly the amount and reference the site created; each PayPal order id is used once; if PayPal can't be reached the visitor is told "PayPal couldn't be reached from this host" and nothing is marked paid.
 

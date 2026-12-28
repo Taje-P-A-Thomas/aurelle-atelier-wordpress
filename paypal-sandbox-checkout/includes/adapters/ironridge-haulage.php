@@ -5,8 +5,7 @@
  * Ironridge Haulage plugin's own estimate (truck x distance x crew, in J$), worked out again
  * on the server, and charged in US$ at the demo rate.
  *
- * Vehicle rentals run on VikRentCar (a third-party plugin with its own payment methods), so
- * they are not covered here.
+ * Vehicle rentals run on VikRentCar; their PayPal test payment is in vikrentcar.php.
  *
  * Loads only on a site with the Ironridge Haulage plugin.
  */
