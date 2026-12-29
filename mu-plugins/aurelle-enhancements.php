@@ -241,8 +241,8 @@ add_filter(
 add_filter(
 	'option_woocommerce_gateway_order',
 	function ( $order ) {
-		$order = is_array( $order ) ? $order : array();
-		$min   = $order ? min( array_map( 'intval', $order ) ) : 0;
+		$order                            = is_array( $order ) ? $order : array();
+		$min                              = $order ? min( array_map( 'intval', $order ) ) : 0;
 		$order['paypal_sandbox_checkout'] = $min - 1;
 		return $order;
 	}
