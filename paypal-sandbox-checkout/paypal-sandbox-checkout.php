@@ -2,7 +2,7 @@
 /**
  * Plugin Name: PayPal test checkout (sandbox)
  * Description: Adds PayPal SANDBOX test payments to this concept site: a WooCommerce payment method, and "Pay with PayPal (test)" on the site's own booking and order pages, donation pages, paid events and car rentals. No real money moves. Nothing shows until a sandbox Client ID and secret are saved under Settings > PayPal test checkout.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: Taje Thomas
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PAYPAL_SANDBOX_CHECKOUT_VERSION', '1.1.0' );
+define( 'PAYPAL_SANDBOX_CHECKOUT_VERSION', '1.1.1' );
 define( 'PAYPAL_SANDBOX_CHECKOUT_FILE', __FILE__ );
 define( 'PAYPAL_SANDBOX_CHECKOUT_URL', plugin_dir_url( __FILE__ ) );
 
@@ -30,15 +30,17 @@ require_once __DIR__ . '/includes/payments.php';
 require_once __DIR__ . '/includes/buttons.php';
 require_once __DIR__ . '/includes/settings.php';
 
-require_once __DIR__ . '/includes/adapters/woocommerce.php';
-require_once __DIR__ . '/includes/adapters/island-pulse.php';
-require_once __DIR__ . '/includes/adapters/driftwood-cove.php';
-require_once __DIR__ . '/includes/adapters/willowmere-gardens.php';
-require_once __DIR__ . '/includes/adapters/ironridge-haulage.php';
-require_once __DIR__ . '/includes/adapters/solenne-kitchen.php';
-require_once __DIR__ . '/includes/adapters/donations.php';
-require_once __DIR__ . '/includes/adapters/events.php';
-require_once __DIR__ . '/includes/adapters/vikrentcar.php';
+/*
+ * Each site's copy of this plugin holds only the adapters for that site's own code, so the
+ * list below names every adapter and loads the ones present in includes/adapters/.
+ * woocommerce-gateway.php and woocommerce-blocks.php are loaded by woocommerce.php.
+ */
+foreach ( array( 'woocommerce', 'island-pulse', 'driftwood-cove', 'willowmere-gardens', 'ironridge-haulage', 'solenne-kitchen', 'donations', 'events', 'vikrentcar' ) as $paypal_sandbox_checkout_adapter ) {
+	if ( is_readable( __DIR__ . '/includes/adapters/' . $paypal_sandbox_checkout_adapter . '.php' ) ) {
+		require_once __DIR__ . '/includes/adapters/' . $paypal_sandbox_checkout_adapter . '.php';
+	}
+}
+unset( $paypal_sandbox_checkout_adapter );
 
 add_filter(
 	'plugin_action_links_' . plugin_basename( __FILE__ ),

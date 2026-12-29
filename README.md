@@ -64,7 +64,7 @@ The site runs its own classic theme, **Aurelle Atelier** (slug `aurelle-atelier`
 
 ## PayPal test checkout (sandbox)
 
-`paypal-sandbox-checkout/` is a small plugin that adds **PayPal sandbox test payments**: no real money moves, it only ever talks to PayPal's sandbox, and every payment box says "Test only: PayPal sandbox, no real money. Pay with a PayPal sandbox buyer account." The same plugin is used on all of Taje's WordPress concept sites; each part switches itself on only where that site's own code is present.
+`paypal-sandbox-checkout/` is a small plugin that adds **PayPal sandbox test payments**: no real money moves, it only ever talks to PayPal's sandbox, and every payment box says "Test only: PayPal sandbox, no real money. Pay with a PayPal sandbox buyer account." The same plugin runs on all of Taje's WordPress concept sites, and this repo's copy holds only the parts this site uses.
 
 **What visitors see on this site**
 

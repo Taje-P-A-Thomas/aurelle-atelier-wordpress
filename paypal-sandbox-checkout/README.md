@@ -4,6 +4,9 @@ A small WordPress plugin that adds **PayPal sandbox test payments** to Taje Thom
 
 Built by Taje Thomas. GPL-2.0-or-later. PHP 7.4 to 8.4, WordPress 6.4 and later (tested on 7.1).
 
+
+**This copy** is the one for Aurelle Atelier (WooCommerce). It holds only the parts that site uses; the other sites' parts are in their own repos, and the plugin loads whichever adapters are present.
+
 ## What it does
 
 - **Nothing shows until both keys are saved** under **Settings > PayPal test checkout** (sandbox Client ID and secret). The secret is a password field and is never shown again once saved.
@@ -35,3 +38,4 @@ Built by Taje Thomas. GPL-2.0-or-later. PHP 7.4 to 8.4, WordPress 6.4 and later 
 - `paypal_sandbox_checkout_amount` (filter): adapters return `array( 'amount' => …, 'currency' => 'USD'|'JMD', 'description' => … )` or a `WP_Error` for their `kind`.
 - `paypal_sandbox_checkout_paid` (action): `( $kind, $ref, $usd, $paypal_order_id, $record )` after a checked capture.
 - A box on the page: `PayPal_Sandbox_Checkout_Buttons::box( $kind, $ref, $title )`, or any element with `data-paypal-sandbox-kind`, `-ref` and `-token`.
+- Tests in this repo: `tests/paypal-sandbox-checkout-test.php` (money, the J$ to US$ demo rate and the capture check), `tests/paypal-sandbox-checkout-flow-test.php` (starting and capturing a payment against a fake PayPal: server amounts, tokens, one use per order, refusals, rate limits) and `tests/paypal-sandbox-checkout-load-test.php` (this copy loads with its own adapters). Run `php tests/run.php`.
