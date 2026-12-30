@@ -17,6 +17,8 @@ Built by Taje Thomas.
 - Realistic Jamaican prices, shown as J$ with no cents, and clean star ratings
 - Search description, social preview tags and a "Concept site" note on every page
 - PayPal sandbox test checkout (no real money): a "PayPal (test sandbox)" payment method in the shop
+- A dashboard widget, "at a glance": scent reviews, with what is waiting in amber, what is done in green and what is closed in grey
+- Colours with a clear meaning: the Top, Heart and Base note labels use a darker gold that reads at AA contrast (the light gold was 2.4:1)
 
 ## Stack
 
@@ -35,6 +37,7 @@ WordPress · WooCommerce (installed on the host) · PHP 7.4+ · JavaScript (vani
 aurelle-atelier/
   aurelle-atelier.php         Aurelle Atelier plugin
 mu-plugins/
+  aurelle-at-a-glance.php        the dashboard widget
   aurelle-enhancements.php    site enhancements (loads on its own)
 themes/
   aurelle-atelier/            Aurelle Atelier theme 1.0.2 (its own README, tests and zip script)
@@ -57,7 +60,7 @@ The site runs its own classic theme, **Aurelle Atelier** (slug `aurelle-atelier`
 
 1. Install and activate WooCommerce (the plugin declares it as required).
 2. Copy `aurelle-atelier/` into `wp-content/plugins/` and activate **Aurelle Atelier** under Plugins.
-3. Copy `mu-plugins/aurelle-enhancements.php` into `wp-content/mu-plugins/`; its one-time changes run on the next page load.
+3. Copy `mu-plugins/aurelle-enhancements.php` into `wp-content/mu-plugins/` (and `mu-plugins/aurelle-at-a-glance.php`, the dashboard widget); its one-time changes run on the next page load.
 4. Add `[as_scent_finder]` and `[as_reviews]` to the pages that should show them.
 5. Build and upload the theme as described under [Theme](#theme).
 6. Optional: install `paypal-sandbox-checkout/` for PayPal test payments, as described under [PayPal test checkout (sandbox)](#paypal-test-checkout-sandbox).

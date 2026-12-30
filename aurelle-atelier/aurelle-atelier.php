@@ -346,7 +346,7 @@ JS;
 .as-notes{margin:18px 0;border:1px solid rgba(42,14,28,.1);border-radius:18px;padding:16px 20px;background:#FFFBF9}
 .as-notes-head{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:#9D174D;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
 .as-notes ol{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}.as-notes li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:baseline;color:#2A0E1C}
-.as-notes li b{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:#C9A15A}.as-notes p{margin:0;font-size:.9rem;color:#6B5A62}
+.as-notes li b{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:#8A6A2C}.as-notes p{margin:0;font-size:.9rem;color:#6B5A62}
 .as-rev-sum{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border-radius:22px;padding:22px 26px;box-shadow:0 12px 30px rgba(42,14,28,.08);margin-bottom:24px}
 .as-rev-sum b{font-family:"Playfair Display",Georgia,serif;font-size:3rem;line-height:1;color:#2A0E1C}.as-rev-sum small{display:block;color:#6B5A62}.as-rev-sum .as-btn{margin-left:auto}
 .as-stars{color:#C9A15A;letter-spacing:2px}.as-stars i{font-style:normal;color:#E7DCE0}
