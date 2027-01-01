@@ -6,7 +6,7 @@ Custom WordPress code for **Aurelle Scents**, a designer fragrance shop with a s
 
 **Live site:** https://aurelle.42web.io
 
-Built by Taje Thomas.
+Designed and Developed by Tajé Pierre André Thomas.
 
 ## Screenshots
 

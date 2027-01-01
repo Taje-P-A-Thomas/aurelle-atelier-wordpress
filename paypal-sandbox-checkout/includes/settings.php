@@ -164,7 +164,7 @@ final class PayPal_Sandbox_Checkout_Settings {
 			}
 			echo '</tbody></table>';
 		}
-		echo '<p style="margin-top:24px;color:#646970">Built by Taje Thomas.</p></div>';
+		echo '<p style="margin-top:24px;color:#646970">Designed and Developed by Tajé Pierre André Thomas.</p></div>';
 	}
 }
 
