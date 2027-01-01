@@ -8,6 +8,14 @@ Custom WordPress code for **Aurelle Scents**, a designer fragrance shop with a s
 
 Built by Taje Thomas.
 
+## Screenshots
+
+From the live site, January 2027.
+
+| | |
+| --- | --- |
+| ![Home: find the scent that feels like you](docs/screenshots/home.jpg)<br>Home: find the scent that feels like you | ![Scent Finder results](docs/screenshots/scent-finder.jpg)<br>Scent Finder results |
+
 ## Features
 
 - Four-question scent finder (who it is for, scent family, occasion, budget) that suggests three fragrances with add-to-cart buttons
